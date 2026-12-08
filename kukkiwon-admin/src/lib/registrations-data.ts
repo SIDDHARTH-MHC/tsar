@@ -84,7 +84,7 @@ export const registrations: Registration[] = [
     id: "reg-1006",
     kkwId: "KKWID-6644",
     name: "Ananya Das",
-    category: "Spectator",
+    category: "Spectator", // stored type; UI shows as Athlete
     belt: "—",
     club: "—",
     state: "West Bengal",
@@ -105,14 +105,31 @@ export const registrationSummary = {
   coaches: 518,
   referees: 198,
   spectators: 172,
-  /** All registration types, including spectators, count as participants. */
-  participants: 8742,
 } as const;
 
-export type RegistrationStats = typeof registrationSummary;
+export type RegistrationStats = {
+  total: number;
+  today: number;
+  confirmed: number;
+  pending: number;
+  incomplete: number;
+  athletes: number;
+  coaches: number;
+  referees: number;
+};
 
 export function getStats(): RegistrationStats {
-  return registrationSummary;
+  const s = registrationSummary;
+  return {
+    total: s.total,
+    today: s.today,
+    confirmed: s.confirmed,
+    pending: s.pending,
+    incomplete: s.incomplete,
+    athletes: s.athletes + s.spectators,
+    coaches: s.coaches,
+    referees: s.referees,
+  };
 }
 
 export function formatCount(n: number) {

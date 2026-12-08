@@ -108,7 +108,7 @@ function RegistrationsTableBody({
                   : "border-[#d7dce2] bg-white text-[#5c6570] hover:border-[#b8c0cb]"
               }`}
             >
-              {item === "Spectator" ? "spectator · participant" : item}
+              {item === "Spectator" ? "athlete (from spectator)" : item}
             </button>
           ))}
         </div>

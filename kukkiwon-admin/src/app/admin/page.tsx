@@ -33,9 +33,8 @@ function DashboardContent({
         badge="Admin · read only"
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
-        <StatCard label="Total participants" value={stats.participants} highlight />
-        <StatCard label="Total registrations" value={stats.total} />
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+        <StatCard label="Total registrations" value={stats.total} highlight />
         <StatCard label="Registered today" value={stats.today} />
         <StatCard label="Confirmed" value={stats.confirmed} />
         <StatCard label="Pending / incomplete" value={stats.pending + stats.incomplete} />
@@ -106,18 +105,13 @@ function DashboardContent({
         <AdminCard className="lg:col-span-2">
           <SectionTitle
             step="2"
-            title="Participants by type"
+            title="Registrations by type"
             icon={<span className="text-lg">🥋</span>}
           />
           <ul className="space-y-3">
-            <BreakdownRow label="Athletes (participants)" value={stats.athletes} total={stats.total} />
-            <BreakdownRow label="Coaches (participants)" value={stats.coaches} total={stats.total} />
-            <BreakdownRow label="Referees (participants)" value={stats.referees} total={stats.total} />
-            <BreakdownRow
-              label="Spectators (participants)"
-              value={stats.spectators}
-              total={stats.total}
-            />
+            <BreakdownRow label="Athletes" value={stats.athletes} total={stats.total} />
+            <BreakdownRow label="Coaches" value={stats.coaches} total={stats.total} />
+            <BreakdownRow label="Referees" value={stats.referees} total={stats.total} />
           </ul>
           <Link
             href={adminPaths.registrations}
