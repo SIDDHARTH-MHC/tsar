@@ -96,7 +96,7 @@ export const registrations: Registration[] = [
 ];
 
 export const registrationSummary = {
-  total: 6700,
+  total: 6742,
   today: 186,
   confirmed: 6124,
   pending: 476,
