@@ -1,0 +1,136 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Registration, RegistrationStatus } from "@/lib/mock-data";
+import { StatusBadge } from "@/components/status-badge";
+
+const statusFilters: Array<RegistrationStatus | "all"> = [
+  "all",
+  "confirmed",
+  "pending",
+  "incomplete",
+];
+
+export function RegistrationsTable({ data }: { data: Registration[] }) {
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<RegistrationStatus | "all">("all");
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return data.filter((row) => {
+      const matchesStatus = status === "all" || row.status === status;
+      const matchesQuery =
+        !q ||
+        row.name.toLowerCase().includes(q) ||
+        row.kkwId.toLowerCase().includes(q) ||
+        row.club.toLowerCase().includes(q) ||
+        row.state.toLowerCase().includes(q);
+      return matchesStatus && matchesQuery;
+    });
+  }, [data, query, status]);
+
+  return (
+    <RegistrationsTableBody
+      filtered={filtered}
+      total={data.length}
+      query={query}
+      setQuery={setQuery}
+      status={status}
+      setStatus={setStatus}
+    />
+  );
+}
+
+function RegistrationsTableBody({
+  filtered,
+  total,
+  query,
+  setQuery,
+  status,
+  setStatus,
+}: {
+  filtered: Registration[];
+  total: number;
+  query: string;
+  setQuery: (v: string) => void;
+  status: RegistrationStatus | "all";
+  setStatus: (v: RegistrationStatus | "all") => void;
+}) {
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <label className="block w-full max-w-md">
+          <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#8b939c]">
+            Search
+          </span>
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Name, KKW ID, club, state..."
+            className="h-11 w-full rounded-lg border border-[#d7dce2] bg-white px-3 text-sm text-[#121418] outline-none ring-[#1a56ff] transition placeholder:text-[#a3abb5] focus:border-[#1a56ff] focus:ring-2"
+          />
+        </label>
+        <div className="flex flex-wrap gap-2">
+          {statusFilters.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setStatus(item)}
+              className={`rounded-lg border px-3 py-2 text-[10px] font-bold uppercase tracking-wide transition ${
+                status === item
+                  ? "border-[#1a56ff] bg-[#eef3ff] text-[#1a56ff]"
+                  : "border-[#d7dce2] bg-white text-[#5c6570] hover:border-[#b8c0cb]"
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[900px] text-left text-sm">
+          <thead>
+            <tr className="border-b border-[#e8ecf0] text-[10px] font-bold uppercase tracking-[0.14em] text-[#8b939c]">
+              <th className="pb-3 pr-4">KKW ID</th>
+              <th className="pb-3 pr-4">Name</th>
+              <th className="pb-3 pr-4">Category</th>
+              <th className="pb-3 pr-4">Belt / Dan</th>
+              <th className="pb-3 pr-4">Club</th>
+              <th className="pb-3 pr-4">State</th>
+              <th className="pb-3 pr-4">Status</th>
+              <th className="pb-3">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((row) => (
+              <tr key={row.id} className="border-b border-[#f0f3f7] last:border-0">
+                <td className="py-3 pr-4 font-semibold text-[#1a56ff]">{row.kkwId}</td>
+                <td className="py-3 pr-4 font-medium">{row.name}</td>
+                <td className="py-3 pr-4 text-[#5c6570]">{row.category}</td>
+                <td className="py-3 pr-4 text-[#5c6570]">{row.belt}</td>
+                <td className="py-3 pr-4 text-[#5c6570]">{row.club}</td>
+                <td className="py-3 pr-4 text-[#5c6570]">{row.state}</td>
+                <td className="py-3 pr-4">
+                  <StatusBadge status={row.status} />
+                </td>
+                <td className="py-3">
+                  <Link
+                    href={`/registrations/${row.id}`}
+                    className="text-xs font-bold uppercase tracking-wide text-[#1a56ff] hover:underline"
+                  >
+                    Open
+                  </Link>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-[#8b939c]">
+        Showing {filtered.length} of {total} records (mock data)
+      </p>
+    </div>
+  );
+}
