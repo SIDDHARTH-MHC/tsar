@@ -105,6 +105,8 @@ export const registrationSummary = {
   coaches: 518,
   referees: 198,
   spectators: 172,
+  /** All registration types, including spectators, count as participants. */
+  participants: 8742,
 } as const;
 
 export type RegistrationStats = typeof registrationSummary;

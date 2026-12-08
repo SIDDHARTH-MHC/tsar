@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
+import { ParticipantType } from "@/components/participant-type";
 import { StatusBadge } from "@/components/status-badge";
 import { adminPaths } from "@/lib/admin-paths";
 import { formatCount, getStats, registrations } from "@/lib/registrations-data";
@@ -32,8 +33,9 @@ function DashboardContent({
         badge="Admin · read only"
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <StatCard label="Total registrations" value={stats.total} highlight />
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
+        <StatCard label="Total participants" value={stats.participants} highlight />
+        <StatCard label="Total registrations" value={stats.total} />
         <StatCard label="Registered today" value={stats.today} />
         <StatCard label="Confirmed" value={stats.confirmed} />
         <StatCard label="Pending / incomplete" value={stats.pending + stats.incomplete} />
@@ -57,7 +59,7 @@ function DashboardContent({
                   <div>
                     <p className="text-xs font-bold text-[#1a56ff]">{row.kkwId}</p>
                     <p className="mt-1 font-semibold text-[#121418]">{row.name}</p>
-                    <p className="text-xs text-[#5c6570]">{row.category}</p>
+                    <ParticipantType category={row.category} />
                   </div>
                   <StatusBadge status={row.status} />
                 </div>
@@ -70,7 +72,7 @@ function DashboardContent({
                 <tr className="border-b border-[#e8ecf0] text-[10px] font-bold uppercase tracking-[0.14em] text-[#8b939c]">
                   <th className="pb-3 pr-4">KKW ID</th>
                   <th className="pb-3 pr-4">Name</th>
-                  <th className="pb-3 pr-4">Category</th>
+                  <th className="pb-3 pr-4">Participant type</th>
                   <th className="pb-3 pr-4">Status</th>
                   <th className="pb-3">Action</th>
                 </tr>
@@ -80,7 +82,9 @@ function DashboardContent({
                   <tr key={row.id} className="border-b border-[#f0f3f7] last:border-0">
                     <td className="py-3 pr-4 font-semibold text-[#1a56ff]">{row.kkwId}</td>
                     <td className="py-3 pr-4 font-medium text-[#121418]">{row.name}</td>
-                    <td className="py-3 pr-4 text-[#5c6570]">{row.category}</td>
+                    <td className="py-3 pr-4">
+                      <ParticipantType category={row.category} />
+                    </td>
                     <td className="py-3 pr-4">
                       <StatusBadge status={row.status} />
                     </td>
@@ -102,14 +106,18 @@ function DashboardContent({
         <AdminCard className="lg:col-span-2">
           <SectionTitle
             step="2"
-            title="Category split"
+            title="Participants by type"
             icon={<span className="text-lg">🥋</span>}
           />
           <ul className="space-y-3">
-            <BreakdownRow label="Athletes" value={stats.athletes} total={stats.total} />
-            <BreakdownRow label="Coaches" value={stats.coaches} total={stats.total} />
-            <BreakdownRow label="Referees" value={stats.referees} total={stats.total} />
-            <BreakdownRow label="Spectators" value={stats.spectators} total={stats.total} />
+            <BreakdownRow label="Athletes (participants)" value={stats.athletes} total={stats.total} />
+            <BreakdownRow label="Coaches (participants)" value={stats.coaches} total={stats.total} />
+            <BreakdownRow label="Referees (participants)" value={stats.referees} total={stats.total} />
+            <BreakdownRow
+              label="Spectators (participants)"
+              value={stats.spectators}
+              total={stats.total}
+            />
           </ul>
           <Link
             href={adminPaths.registrations}

@@ -4,6 +4,7 @@ import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
 import { StatusBadge } from "@/components/status-badge";
 import { adminPaths } from "@/lib/admin-paths";
+import { participantTypeLabel } from "@/components/participant-type";
 import { getRegistrationById } from "@/lib/registrations-data";
 
 export default async function RegistrationDetailPage({
@@ -27,7 +28,7 @@ export default async function RegistrationDetailPage({
         title="Registration detail"
         subtitle={`${registration.name} · ${registration.kkwId}`}
         backHref={adminPaths.registrations}
-        badge={registration.category}
+        badge={participantTypeLabel(registration.category)}
       />
 
       <div className="rounded-2xl border-2 border-[#c7d9ff] bg-white p-4 md:p-5">
@@ -43,7 +44,7 @@ export default async function RegistrationDetailPage({
           <dl className="grid gap-4 sm:grid-cols-2">
             <Field label="KKW ID" value={registration.kkwId} highlight />
             <Field label="Full name" value={registration.name} />
-            <Field label="Category" value={registration.category} />
+            <Field label="Participant type" value={participantTypeLabel(registration.category)} />
             <Field label="Belt / Dan" value={registration.belt} />
           </dl>
         </AdminCard>
