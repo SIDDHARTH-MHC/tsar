@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { adminPaths } from "@/lib/admin-paths";
 import type { Registration, RegistrationStatus } from "@/lib/registrations-data";
 import { StatusBadge } from "@/components/status-badge";
 
@@ -95,7 +96,29 @@ function RegistrationsTableBody({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
+      <div className="space-y-3 md:hidden">
+        {filtered.map((row) => (
+          <Link
+            key={row.id}
+            href={adminPaths.registrationDetail(row.id)}
+            className="block rounded-xl border border-[#e8ecf0] bg-[#fafbfc] p-4 active:bg-[#f0f4ff]"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#1a56ff]">{row.kkwId}</p>
+                <p className="mt-1 truncate font-semibold text-[#121418]">{row.name}</p>
+                <p className="mt-1 text-xs text-[#5c6570]">
+                  {row.category} · {row.state}
+                </p>
+                <p className="truncate text-xs text-[#8b939c]">{row.club}</p>
+              </div>
+              <StatusBadge status={row.status} />
+            </div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[900px] text-left text-sm">
           <thead>
             <tr className="border-b border-[#e8ecf0] text-[10px] font-bold uppercase tracking-[0.14em] text-[#8b939c]">
@@ -123,7 +146,7 @@ function RegistrationsTableBody({
                 </td>
                 <td className="py-3">
                   <Link
-                    href={`/registrations/${row.id}`}
+                    href={adminPaths.registrationDetail(row.id)}
                     className="text-xs font-bold uppercase tracking-wide text-[#1a56ff] hover:underline"
                   >
                     Open

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
 import { StatusBadge } from "@/components/status-badge";
+import { adminPaths } from "@/lib/admin-paths";
 import { getRegistrationById } from "@/lib/registrations-data";
 
 export default async function RegistrationDetailPage({
@@ -25,7 +26,7 @@ export default async function RegistrationDetailPage({
       <PageIntro
         title="Registration detail"
         subtitle={`${registration.name} · ${registration.kkwId}`}
-        backHref="/registrations"
+        backHref={adminPaths.registrations}
         badge={registration.category}
       />
 
@@ -61,7 +62,7 @@ export default async function RegistrationDetailPage({
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href="/registrations"
+          href={adminPaths.registrations}
           className="inline-flex items-center justify-center rounded-lg border border-[#d7dce2] bg-white px-4 py-3 text-xs font-bold uppercase tracking-wide text-[#5c6570]"
         >
           Back to list

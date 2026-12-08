@@ -37,7 +37,7 @@ function IntroHeading({
 }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <h1 className="text-2xl font-extrabold uppercase tracking-wide text-[#121418] md:text-3xl">
+      <h1 className="text-xl font-extrabold uppercase tracking-wide text-[#121418] sm:text-2xl md:text-3xl">
         {title}
       </h1>
       {badge ? (

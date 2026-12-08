@@ -1,5 +1,6 @@
 import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
+import { adminPaths } from "@/lib/admin-paths";
 
 export default function SettingsPage() {
   return (
@@ -7,7 +8,7 @@ export default function SettingsPage() {
       <PageIntro
         title="Portal settings"
         subtitle="Event branding and notification preferences for the admin portal."
-        backHref="/"
+        backHref={adminPaths.dashboard}
         badge="Admin"
       />
 
@@ -33,7 +34,7 @@ export default function SettingsPage() {
         <button
           type="button"
           disabled
-          className="mt-5 rounded-lg bg-[#1a56ff]/50 px-4 py-3 text-xs font-bold uppercase tracking-wide text-white"
+          className="mt-5 w-full rounded-lg bg-[#1a56ff]/50 px-4 py-3 text-xs font-bold uppercase tracking-wide text-white sm:w-auto"
         >
           Save changes (disabled)
         </button>

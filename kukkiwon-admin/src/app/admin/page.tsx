@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
 import { StatusBadge } from "@/components/status-badge";
+import { adminPaths } from "@/lib/admin-paths";
 import { formatCount, getStats, registrations } from "@/lib/registrations-data";
 
 export default function DashboardPage() {
@@ -24,14 +25,14 @@ function DashboardContent({
   recent: typeof registrations;
 }) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 md:space-y-8">
       <PageIntro
         title="Registration overview"
         subtitle="Live snapshot of Kukkiwon Cup 2026 registration intake."
         badge="Admin · read only"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Total registrations" value={stats.total} highlight />
         <StatCard label="Registered today" value={stats.today} />
         <StatCard label="Confirmed" value={stats.confirmed} />
@@ -45,7 +46,25 @@ function DashboardContent({
             title="Recent registrations"
             icon={<span className="text-lg">📋</span>}
           />
-          <div className="overflow-x-auto">
+          <div className="space-y-3 md:hidden">
+            {recent.map((row) => (
+              <Link
+                key={row.id}
+                href={adminPaths.registrationDetail(row.id)}
+                className="block rounded-xl border border-[#e8ecf0] bg-[#fafbfc] p-4 active:bg-[#f0f4ff]"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-bold text-[#1a56ff]">{row.kkwId}</p>
+                    <p className="mt-1 font-semibold text-[#121418]">{row.name}</p>
+                    <p className="text-xs text-[#5c6570]">{row.category}</p>
+                  </div>
+                  <StatusBadge status={row.status} />
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[#e8ecf0] text-[10px] font-bold uppercase tracking-[0.14em] text-[#8b939c]">
@@ -67,7 +86,7 @@ function DashboardContent({
                     </td>
                     <td className="py-3">
                       <Link
-                        href={`/registrations/${row.id}`}
+                        href={adminPaths.registrationDetail(row.id)}
                         className="text-xs font-bold uppercase tracking-wide text-[#1a56ff] hover:underline"
                       >
                         View
@@ -93,7 +112,7 @@ function DashboardContent({
             <BreakdownRow label="Spectators" value={stats.spectators} total={stats.total} />
           </ul>
           <Link
-            href="/registrations"
+            href={adminPaths.registrations}
             className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-[#1a56ff] px-4 py-3 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-[#1447d9]"
           >
             View all registrations →
@@ -124,7 +143,7 @@ function StatCard({
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b939c]">
         {label}
       </p>
-      <p className="mt-2 text-3xl font-extrabold text-[#121418]">
+      <p className="mt-2 text-2xl font-extrabold text-[#121418] sm:text-3xl">
         {formatCount(value)}
       </p>
     </AdminCard>
