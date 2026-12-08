@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Registration, RegistrationStatus } from "@/lib/mock-data";
+import type { Registration, RegistrationStatus } from "@/lib/registrations-data";
 import { StatusBadge } from "@/components/status-badge";
 
 const statusFilters: Array<RegistrationStatus | "all"> = [
@@ -12,7 +12,13 @@ const statusFilters: Array<RegistrationStatus | "all"> = [
   "incomplete",
 ];
 
-export function RegistrationsTable({ data }: { data: Registration[] }) {
+export function RegistrationsTable({
+  data,
+  totalCount,
+}: {
+  data: Registration[];
+  totalCount: number;
+}) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<RegistrationStatus | "all">("all");
 
@@ -33,7 +39,7 @@ export function RegistrationsTable({ data }: { data: Registration[] }) {
   return (
     <RegistrationsTableBody
       filtered={filtered}
-      total={data.length}
+      total={totalCount}
       query={query}
       setQuery={setQuery}
       status={status}
@@ -129,7 +135,7 @@ function RegistrationsTableBody({
         </table>
       </div>
       <p className="text-xs text-[#8b939c]">
-        Showing {filtered.length} of {total} records (mock data)
+        Showing {filtered.length} of {total.toLocaleString("en-IN")} registrations
       </p>
     </div>
   );

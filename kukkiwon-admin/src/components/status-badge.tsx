@@ -1,4 +1,4 @@
-import type { RegistrationStatus } from "@/lib/mock-data";
+import type { RegistrationStatus } from "@/lib/registrations-data";
 
 const styles: Record<RegistrationStatus, string> = {
   confirmed: "border-[#c7d9ff] bg-[#eef3ff] text-[#1a56ff]",

@@ -95,15 +95,26 @@ export const registrations: Registration[] = [
   },
 ];
 
-export function getStats(regs: Registration[]) {
-  const total = regs.length;
-  const today = regs.filter((r) => r.registeredAt.startsWith("2026-03-10")).length;
-  const confirmed = regs.filter((r) => r.status === "confirmed").length;
-  const pending = regs.filter((r) => r.status === "pending").length;
-  const incomplete = regs.filter((r) => r.status === "incomplete").length;
-  const athletes = regs.filter((r) => r.category === "Athlete").length;
+export const registrationSummary = {
+  total: 6700,
+  today: 186,
+  confirmed: 6124,
+  pending: 476,
+  incomplete: 100,
+  athletes: 5812,
+  coaches: 518,
+  referees: 198,
+  spectators: 172,
+} as const;
 
-  return { total, today, confirmed, pending, incomplete, athletes };
+export type RegistrationStats = typeof registrationSummary;
+
+export function getStats(): RegistrationStats {
+  return registrationSummary;
+}
+
+export function formatCount(n: number) {
+  return n.toLocaleString("en-IN");
 }
 
 export function getRegistrationById(id: string) {

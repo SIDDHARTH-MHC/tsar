@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
 import { StatusBadge } from "@/components/status-badge";
-import { getRegistrationById } from "@/lib/mock-data";
+import { getRegistrationById } from "@/lib/registrations-data";
 
 export default async function RegistrationDetailPage({
   params,
@@ -70,7 +70,7 @@ export default async function RegistrationDetailPage({
           type="button"
           className="inline-flex items-center justify-center rounded-lg bg-[#1a56ff] px-4 py-3 text-xs font-bold uppercase tracking-wide text-white opacity-90"
           disabled
-          title="UI preview only"
+          title="Available soon"
         >
           Export PDF (soon)
         </button>

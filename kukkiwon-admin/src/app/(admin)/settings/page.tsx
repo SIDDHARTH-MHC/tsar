@@ -6,9 +6,9 @@ export default function SettingsPage() {
     <span className="block space-y-6">
       <PageIntro
         title="Portal settings"
-        subtitle="Configuration placeholders for the admin experience. No backend connected yet."
+        subtitle="Event branding and notification preferences for the admin portal."
         backHref="/"
-        badge="UI only"
+        badge="Admin"
       />
 
       <AdminCard>

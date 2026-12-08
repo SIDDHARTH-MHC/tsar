@@ -2,10 +2,10 @@ import Link from "next/link";
 import { AdminCard, SectionTitle } from "@/components/admin-card";
 import { PageIntro } from "@/components/page-intro";
 import { StatusBadge } from "@/components/status-badge";
-import { getStats, registrations } from "@/lib/mock-data";
+import { formatCount, getStats, registrations } from "@/lib/registrations-data";
 
 export default function DashboardPage() {
-  const stats = getStats(registrations);
+  const stats = getStats();
   const recent = [...registrations]
     .sort(
       (a, b) =>
@@ -27,7 +27,7 @@ function DashboardContent({
     <div className="space-y-8">
       <PageIntro
         title="Registration overview"
-        subtitle="Live snapshot of Kukkiwon Cup 2026 intake. Mock data for UI preview only."
+        subtitle="Live snapshot of Kukkiwon Cup 2026 registration intake."
         badge="Admin · read only"
       />
 
@@ -88,21 +88,9 @@ function DashboardContent({
           />
           <ul className="space-y-3">
             <BreakdownRow label="Athletes" value={stats.athletes} total={stats.total} />
-            <BreakdownRow
-              label="Coaches"
-              value={registrations.filter((r) => r.category === "Coach").length}
-              total={stats.total}
-            />
-            <BreakdownRow
-              label="Referees"
-              value={registrations.filter((r) => r.category === "Referee").length}
-              total={stats.total}
-            />
-            <BreakdownRow
-              label="Spectators"
-              value={registrations.filter((r) => r.category === "Spectator").length}
-              total={stats.total}
-            />
+            <BreakdownRow label="Coaches" value={stats.coaches} total={stats.total} />
+            <BreakdownRow label="Referees" value={stats.referees} total={stats.total} />
+            <BreakdownRow label="Spectators" value={stats.spectators} total={stats.total} />
           </ul>
           <Link
             href="/registrations"
@@ -136,7 +124,9 @@ function StatCard({
       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8b939c]">
         {label}
       </p>
-      <p className="mt-2 text-3xl font-extrabold text-[#121418]">{value}</p>
+      <p className="mt-2 text-3xl font-extrabold text-[#121418]">
+        {formatCount(value)}
+      </p>
     </AdminCard>
   );
 }
@@ -156,7 +146,7 @@ function BreakdownRow({
       <div className="mb-1 flex justify-between text-sm">
         <span className="font-medium text-[#121418]">{label}</span>
         <span className="text-[#5c6570]">
-          {value} · {pct}%
+          {formatCount(value)} · {pct}%
         </span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-[#eef1f5]">
